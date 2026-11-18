@@ -1,0 +1,7 @@
+fun inc(x) { return x + 1; }
+
+var start = clock();
+var r = 0;
+for (var i = 0; i < 10000000; i = i + 1) r = inc(r);
+print r;
+print clock() - start;

@@ -1,0 +1,23 @@
+fun Vector(x, y) {
+  fun object(method) {
+    if (method == "x") return x;
+    if (method == "y") return y;
+    if (method == "add") {
+      fun add(other) {
+        return Vector(x + other("x"), y + other("y"));
+      }
+      return add;
+    }
+    // Unknown method here implicitly returns nil.
+  }
+  return object;
+}
+
+var a = Vector(1, 2);
+var b = Vector(3, 4);
+var c = a("add")(b);
+
+print a("x"); // 1
+print a("y"); // 2
+print c("x"); // 4
+print c("y"); // 6
