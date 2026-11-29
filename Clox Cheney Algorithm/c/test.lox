@@ -1,0 +1,16 @@
+fun makeCounter() {
+  var i = 0;
+  fun inc() { 
+    i = i + 1; return i; 
+    }
+  return inc;
+}
+
+var c = makeCounter();
+var s = "";
+for (var n = 0; n < 1000; n = n + 1) {
+  s = "x" + "y" + "z";
+  c();
+}
+print s;     // xyz
+print c();   // 1001
