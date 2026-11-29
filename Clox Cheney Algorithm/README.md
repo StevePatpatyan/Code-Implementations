@@ -33,7 +33,7 @@
 2. Adjust reallocate() to include setting gcPending to true and checking if bytesAllowed is greater than nextGC bytes. If it is, set gcPending to true so we can collect.
 3. In freeObject(), remove all FREE statements. So now it is called finalizeObject().
 4. collectGarbage() now:
-    - copies each directly reachable object into a fresh to-space, leavex a forwarding pointer in the original, and rewrites the root to the new address.
+    - copies each directly reachable object into a fresh to-space, leaves a forwarding pointer in the original, and rewrites the root to the new address.
     - walks through toSpace with a scan pointer, evacuating each object's children and rewriting its fields. toSpace is the work queue so there is no gray stack.
     - updateWeakTable checks forwarding pointers. none means dead. Otherwise point at the new address.
     - walks the old blocks once and then objects with no forwarding pointer get their side arrays finalized, then all the old blocks are freed at once.
